@@ -77,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           : undefined,
          }">
             <div class="gdprmodal-header">
-               <p>Preferences</p>
+               <p><?php echo esc_html( $the_options['show_again_text'] ); ?></p>
                <span  type="button" class="cookie-settings-popup-close-ccpa" data-dismiss="gdprmodal" data-gdpr_action="close" :style="{ 'border': 'none', 'display':'inline-flex','justify-content': 'center', 'align-items': 'center', 'height':'20px', 'width': '20px', 'border-radius': '50%', 'color': cookieSettingsPopupAccentColor, 'background-color': 'transparent' }">
                   <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
                      <path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/>
@@ -195,7 +195,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           : undefined,
          }">
 			<div class="gdprmodal-header">
-            <p>Preferences</p>
+            <p><?php echo esc_html( $the_options['show_again_text'] ); ?></p>
             <span  type="button" class="cookie-settings-popup-close" data-dismiss="gdprmodal" data-gdpr_action="close" :style="{ 'border': 'none', 'display':'inline-flex','justify-content': 'center', 'align-items': 'center', 'height':'20px', 'width': '20px', 'border-radius': '50%', 'color': cookieSettingsPopupAccentColor, 'background-color': 'transparent' }">
 					<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
 						<path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="currentColor"/>
@@ -257,7 +257,13 @@ if ( ! defined( 'ABSPATH' ) ) {
                                  :style="{
                                     'color': cookieSettingsPopupAccentColor
                                  }"
-                              >Always Active</div>
+                              ><?php
+                                 $always_text = isset( $the_options['always_active_text'] ) ? $the_options['always_active_text'] : '';
+                                 if ( '' === $always_text || 'dash_always_active_text' === $always_text ) {
+                                    $always_text = __( 'Always Active', 'gdpr-cookie-consent' );
+                                 }
+                                 echo esc_html( $always_text );
+                                 ?></div>
                               <input id="gdpr_messagebar_body_button_necessary" type="hidden" name="gdpr_messagebar_body_button_necessary" value="necessary">
                            </div>
                            <div class="gdpr-column gdpr-category-toggle default">
@@ -465,7 +471,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                        <?php
                                           } 
                                           ?>
-                                       id="gdpr_messagebar_body_button" class="<?php echo esc_html($classnames);?>-all-switch-handler" type="checkbox" name="gdpr_messagebar_body_button">
+                                       id="gdpr_messagebar_body_button" class="<?php echo esc_attr($classnames);?>-all-switch-handler" type="checkbox" name="gdpr_messagebar_body_button">
                                     <label for="gdpr_messagebar_body_button">
                                     <span class="label-text"></span>
                                     </label>
@@ -474,7 +480,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                               </div>
                            </div>
                            <?php } ?>
-                           <div class="gdpr-column gdpr-category-toggle <?php echo esc_html( $the_options['template_parts'] ); ?>">
+                           <div class="gdpr-column gdpr-category-toggle <?php echo esc_attr( $the_options['template_parts'] ); ?>">
                               <div class="gdpr-columns">
                                  <span class="dashicons dashicons-arrow-down-alt2"></span>
                                  <a href="#" class="btn category-header" tabindex="0"><?php echo esc_html( $value ); // phpcs:ignore ?></a>
@@ -490,7 +496,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                        if( $display ) {
                                        ?>
                                     <div class="toggle-group">
-                                       <div class="<?php echo esc_html($classnames)?>-switch-wrapper">
+                                       <div class="<?php echo esc_attr($classnames)?>-switch-wrapper">
                                           <?php
                                              $legInt = false;
                                              if( $purposeLegIntMap[$key] && $displayLegint) {
@@ -509,12 +515,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                       <?php
                                                          }
                                                          ?>
-                                                      id="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_html($value->id); ?>" 
-                                                      class="purposes-switch-handler <?php echo esc_html("legint-switch");?> <?php echo esc_html($value->id);?>"  
+                                                      id="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_attr($value->id); ?>" 
+                                                      class="purposes-switch-handler <?php echo esc_attr("legint-switch");?> <?php echo esc_attr($value->id);?>"  
                                                       type="checkbox" 
-                                                      name="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_html($value->id); ?>" 
-                                                      value=<?php echo esc_html( $value->id ); ?>>
-                                                   <label for="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_html($value->id); ?>" >
+                                                      name="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_attr($value->id); ?>" 
+                                                      value=<?php echo esc_attr( $value->id ); ?>>
+                                                   <label for="gdpr_messagebar_body_button_legint_purpose_<?php echo esc_attr($value->id); ?>" >
                                                    <span class="label-text"><?php echo esc_html( $value->id ); ?></span>
                                                    </label>
                                                    <!-- DYNAMICALLY GENERATE Input ID  -->
@@ -522,8 +528,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                                              </div>
                                           </div>
                                           <?php }?>
-                                          <div class="<?php echo esc_html($classnames)?>-consent-switch-wrapper">
-                                             <div class="<?php echo esc_html($classnames)?>-switch-label">Consent</div>
+                                          <div class="<?php echo esc_attr($classnames)?>-consent-switch-wrapper">
+                                             <div class="<?php echo esc_attr($classnames)?>-switch-label">Consent</div>
                                              <div class="toggle">
                                                 <div class="checkbox">
                                                    <!-- DYNAMICALLY GENERATE Input ID  -->
@@ -535,12 +541,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                       <?php
                                                          } 
                                                          ?>
-                                                      id="gdpr_messagebar_body_button_consent_<?php echo esc_html($classnames)?>_<?php echo esc_html($value->id); ?>"
-                                                      class="<?php echo esc_html($classnames)?>-switch-handler <?php echo esc_html("consent-switch");?> <?php echo esc_html($value->id);?>"
+                                                      id="gdpr_messagebar_body_button_consent_<?php echo esc_attr($classnames)?>_<?php echo esc_attr($value->id); ?>"
+                                                      class="<?php echo esc_attr($classnames)?>-switch-handler <?php echo esc_attr("consent-switch");?> <?php echo esc_attr($value->id);?>"
                                                       type="checkbox" 
-                                                      name="gdpr_messagebar_body_button_consent_<?php echo esc_html($classnames)?>_<?php echo esc_html($value->id); ?>"
-                                                      value=<?php echo esc_html( $value->id ); ?> >
-                                                   <label for="gdpr_messagebar_body_button_consent_<?php echo esc_html($classnames)?>_<?php echo esc_html($value->id); ?>">
+                                                      name="gdpr_messagebar_body_button_consent_<?php echo esc_attr($classnames)?>_<?php echo esc_attr($value->id); ?>"
+                                                      value=<?php echo esc_attr( $value->id ); ?> >
+                                                   <label for="gdpr_messagebar_body_button_consent_<?php echo esc_attr($classnames)?>_<?php echo esc_attr($value->id); ?>">
                                                    <span class="label-text"><?php echo esc_html( $value->id ); ?></span>
                                                    </label>
                                                    <!-- DYNAMICALLY GENERATE Input ID  -->
@@ -624,7 +630,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                        class="vendor-all-switch-handler" 
                                        type="checkbox" 
                                        name="gdpr_messagebar_body_button" 
-                                       value="<?php echo esc_html( is_array($data->allvendors) ? implode(',', $data->allvendors) : $data->allvendors ); ?>">
+                                       value="<?php echo esc_attr( is_array($data->allvendors) ? implode(',', $data->allvendors) : $data->allvendors ); ?>">
                                     <label for="gdpr_messagebar_body_button">
                                     <span class="label-text"></span>
                                     </label>
@@ -632,7 +638,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                                  </div>
                               </div>
                            </div>
-                           <div class="gdpr-column gdpr-category-toggle <?php echo esc_html( $the_options['template_parts'] ); ?>">
+                           <div class="gdpr-column gdpr-category-toggle <?php echo esc_attr( $the_options['template_parts'] ); ?>">
                               <div class="gdpr-columns">
                                  <span class="dashicons dashicons-arrow-down-alt2"></span>
                                  <a href="#" class="btn category-header vendors" tabindex="0"><?php echo esc_html( $vendor ); // phpcs:ignore ?></a>
@@ -665,13 +671,13 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                       <?php
                                                          } 
                                                          ?>
-                                                      id="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_html($vendor->id);?>" 
-                                                      class="vendor-switch-handler <?php echo esc_html("legint-switch", "gdpr-cookie-consent");?> <?php echo esc_html($vendor->id);?>"  
+                                                      id="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_attr($vendor->id);?>" 
+                                                      class="vendor-switch-handler <?php echo esc_attr("legint-switch", "gdpr-cookie-consent");?> <?php echo esc_attr($vendor->id);?>"  
                                                       type="checkbox" 
-                                                      name="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_html($vendor->id);?>" 
-                                                      value=<?php echo esc_html( $vendor->id ); ?>>
-                                                   <label for="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_html($vendor->id);?>">
-                                                   <span class="label-text"><?php echo esc_html($vendor->id);?></span>
+                                                      name="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_attr($vendor->id);?>" 
+                                                      value=<?php echo esc_attr( $vendor->id ); ?>>
+                                                   <label for="gdpr_messagebar_body_button_legint_vendor_<?php echo esc_attr($vendor->id);?>">
+                                                   <span class="label-text"><?php echo esc_html( $vendor->id ); ?></span>
                                                    </label>
                                                    <!-- DYNAMICALLY GENERATE Input ID  -->
                                                 </div>
@@ -691,12 +697,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                                                       <?php
                                                          }
                                                          ?>
-                                                      id="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor->id);?>" 
-                                                      class="vendor-switch-handler <?php echo esc_html("consent-switch", "gdpr-cookie-consent");?> <?php echo esc_html($vendor->id);?>" 
+                                                      id="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor->id);?>" 
+                                                      class="vendor-switch-handler <?php echo esc_attr("consent-switch", "gdpr-cookie-consent");?> <?php echo esc_attr($vendor->id);?>" 
                                                       type="checkbox" 
-                                                      name="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor->id);?>" 
-                                                      value=<?php echo esc_html( $vendor->id ); ?>>
-                                                   <label for="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor->id);?>">
+                                                      name="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor->id);?>" 
+                                                      value=<?php echo esc_attr( $vendor->id ); ?>>
+                                                   <label for="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor->id);?>">
                                                    <span class="label-text"><?php echo esc_html( $vendor->id ); ?></span>
                                                    </label>
                                                    <!-- DYNAMICALLY GENERATE Input ID  -->
@@ -827,7 +833,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 															class="gacm-vendor-all-switch-handler" 
 															type="checkbox" 
 															name="gdpr_messagebar_body_button" 
-															value=<?php echo esc_html( $data->allvendors ); ?>>
+															value="<?php echo esc_attr( is_array($data->allvendors) ? implode(',', $data->allvendors) : $data->allvendors ); ?>">
 															<label for="gdpr_messagebar_body_button">
 																<span class="label-text"></span>
 															</label>
@@ -836,10 +842,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 													</div>
 												</div>
 												
-												<div class="gdpr-column gdpr-category-toggle <?php echo esc_html( $the_options['template_parts'] ); ?>">
+												<div class="gdpr-column gdpr-category-toggle <?php echo esc_attr( $the_options['template_parts'] ); ?>">
 													<div class="gdpr-columns">
 														<span class="dashicons dashicons-arrow-down-alt2"></span>
-														<a href="#" class="btn category-header vendors" tabindex="0"><?php echo esc_html( $vendor ); // phpcs:ignore ?></a>
+														<a href="#" class="btn category-header vendors" tabindex="0"><?php echo esc_attr( $vendor ); // phpcs:ignore ?></a>
 													</div>
 												</div>
 												<div class="description-container hide">
@@ -865,12 +871,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 																										<?php
 																									}	
 																									?>
-																									id="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor[0]);?>" 
-																									class="vendor-switch-handler <?php echo esc_html("consent-switch", "gdpr-cookie-consent");?> <?php echo esc_html($vendor[0]);?>" 
+																									id="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor[0]);?>" 
+																									class="vendor-switch-handler <?php echo esc_attr("consent-switch", "gdpr-cookie-consent");?> <?php echo esc_attr($vendor[0]);?>" 
 																									type="checkbox" 
-																									name="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor[0]);?>" 
-																									value=<?php echo esc_html( $vendor[0]); ?>>
-																									<label for="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_html($vendor[0]);?>">
+																									name="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor[0]);?>" 
+																									value=<?php echo esc_attr( $vendor[0]); ?>>
+																									<label for="gdpr_messagebar_body_button_consent_vendor_<?php echo esc_attr($vendor[0]);?>">
 																										<span class="label-text"><?php echo esc_html( $vendor[0] ); ?></span>
 																									</label>
 																									<!-- DYNAMICALLY GENERATE Input ID  -->
@@ -990,7 +996,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 ? this[`accept_all_border_radius${active_test_banner_tab}`] + 'px'
                 : accept_all_border_radius + 'px',
                'padding': '12px 29px',
-               }" ><?php echo esc_html__("Save And Accept", "gdpr-cookie-consent")?></button>
+               }" ><?php echo esc_html( ! empty( $the_options['button_save_and_accept_text'] ) ? $the_options['button_save_and_accept_text'] : __( 'Save And Accept', 'gdpr-cookie-consent' ) ); ?></button>
                </div>
                   <div style="width:100%;">
 				         <div v-show="show_credits" class="powered-by-credits"  :style="{'--popup_accent_color': cookieSettingsPopupAccentColor, 'text-align':'center', 'font-size': '10px', 'margin-right': 'auto'}">
