@@ -10,7 +10,7 @@
  * Plugin Name:       Cookie Banner for GDPR / CCPA - WPLP Cookie Consent
  * Plugin URI:        https://wplegalpages.com/
  * Description:       Cookie Consent will help you put up a subtle banner in the footer of your website to showcase compliance status regarding the EU Cookie law.
- * Version:           4.4.8
+ * Version:           4.5.0
  * Author:            WPLP Compliance Platform
  * Author URI:        https://wplegalpages.com
  * License:           GPLv3
@@ -31,7 +31,7 @@ define( 'GDPR_COOKIE_CONSENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 /**
  * Currently plugin version.
  */
-define( 'GDPR_COOKIE_CONSENT_VERSION', '4.4.8' );
+define( 'GDPR_COOKIE_CONSENT_VERSION', '4.5.0' );
 define( 'GDPR_COOKIE_CONSENT_PLUGIN_DEVELOPMENT_MODE', false );
 define( 'GDPR_COOKIE_CONSENT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'GDPR_COOKIE_CONSENT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -279,6 +279,47 @@ if ( ! function_exists( 'appwplp_maybe_generate_secret_key' ) ) {
 		if ( ! wp_next_scheduled( 'appwplp_secret_key_retry_event' ) ) {
 			wp_schedule_event( time() + ( 15 * MINUTE_IN_SECONDS ), 'appwplp_fifteen_minutes', 'appwplp_secret_key_retry_event' );
 		}
+	}
+}
+
+/**
+ * Builds a signed get_gcm_status request to the app.
+ *
+ * The request is a GET with no body, so the signature covers the two query
+ * values instead: 'wplc-gcm-v1|<timestamp>|<url>|<response_url>'. That binds
+ * the callback address to the site's key, so a captured request cannot be
+ * replayed with a different response_url.
+ *
+ * Headers are left off when the key has not been confirmed yet - the app has
+ * nothing to verify them against.
+ *
+ * @param string $api_url      Base URL of the wplcookies/v2 namespace, with trailing slash.
+ * @param string $site_url     This site's URL.
+ * @param string $response_url Route the scanner posts the result back to.
+ *
+ * @return array|WP_Error Response from wp_remote_get().
+ */
+if ( ! function_exists( 'wpl_signed_gcm_status_request' ) ) {
+	function wpl_signed_gcm_status_request( $api_url, $site_url, $response_url ) {
+		$request_url = add_query_arg(
+			array(
+				'url'          => rawurlencode( $site_url ),
+				'response_url' => rawurlencode( $response_url ),
+			),
+			$api_url . 'get_gcm_status'
+		);
+
+		$headers    = array();
+		$secret_key = get_option( APPWPLP_SECRET_KEY_OPTION );
+		if ( ! empty( $secret_key ) && 'confirmed' === get_option( APPWPLP_SECRET_KEY_STATUS_OPTION ) ) {
+			$timestamp = (string) time();
+			$headers   = array(
+				'X-WPLP-Timestamp' => $timestamp,
+				'X-WPLP-Signature' => hash_hmac( 'sha256', 'wplc-gcm-v1|' . $timestamp . '|' . $site_url . '|' . $response_url, $secret_key ),
+			);
+		}
+
+		return wp_remote_get( $request_url, array( 'headers' => $headers ) );
 	}
 }
 
